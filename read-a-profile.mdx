@@ -1,0 +1,136 @@
+---
+title: "Read a profile"
+description: "Get any public WxRK profile as JSON, and understand what its proofs do and don't say."
+---
+
+## Make the request
+
+Ask for the profile page and set the `Accept` header to `application/json`.
+
+<CodeGroup>
+
+```bash cURL
+curl -H "Accept: application/json" https://wxrk.ai/p/{handle}
+```
+
+```javascript JavaScript
+const response = await fetch(`https://wxrk.ai/p/${handle}`, {
+  headers: { Accept: "application/json" },
+});
+const profile = await response.json();
+```
+
+```python Python
+import requests
+
+response = requests.get(
+    f"https://wxrk.ai/p/{handle}",
+    headers={"Accept": "application/json"},
+)
+profile = response.json()
+```
+
+</CodeGroup>
+
+<Warning>
+  Send `application/json` on its own. With no `Accept` header, with `*/*`, or with a list that also names `text/html`, you get the web page instead.
+</Warning>
+
+If the member has changed their handle, the answer is a `308` redirect to the new address. The `fetch` and `requests` examples follow it for you. With cURL, add `-L`.
+
+## What you get back
+
+This is an invented member, shortened to fit.
+
+```json
+{
+  "schema": "wxrk.talent.public/v2",
+  "handle": "example-handle",
+  "name": "Example Member",
+  "headline": "Backend Engineer",
+  "photo_url": null,
+  "location": { "city": null, "region": null, "country_iso": "PT" },
+  "skills": ["TypeScript", "PostgreSQL"],
+  "roles": [
+    {
+      "title": "Senior Backend Engineer",
+      "company": { "name": "Example Company", "logo_url": null },
+      "from": "2022-01",
+      "to": null,
+      "current": true,
+      "description": "Owns the billing service.",
+      "verified_by": "work_email"
+    }
+  ],
+  "tier": "credible",
+  "human_verified": true,
+  "proofs": [
+    { "kind": "world_id", "verified_on": "2026-12-20" },
+    { "kind": "work_email", "verified_on": "2026-12-18" }
+  ],
+  "proofs_count": 2
+}
+```
+
+## Check who you are reading about
+
+### human_verified
+
+`true` when the profile holds a World ID proof or a passport or ID proof.
+
+### proofs
+
+Each current proof has a `kind` and `verified_on`, the day it was verified.
+
+| Kind | What it shows |
+|---|---|
+| `world_id` | World, which runs World ID, confirmed that the member holds one. |
+| `passport_id` | An identity document was checked and accepted. You get the day, never the document. |
+| `work_email` | The member verified an email address at a company they listed. The proof doesn't name the company, and it can stay after they leave. |
+| `github`, `x`, `discord`, `telegram`, `linkedin` | The member showed that the account was theirs on that day. |
+
+### tier
+
+`credible` when the member has reached Credible. Otherwise the field is missing.
+
+To reach Credible, a member needs a profile photo and one of two routes: World ID on its own, or a passport, ID or work email plus two more proofs. LinkedIn doesn't count towards it. Members stay Credible if they later remove the photo or a proof, so read `proofs` for what the profile holds now.
+
+<Note>
+  A proof says what was checked and when. It doesn't judge the person's work. A missing proof means only that the profile holds no current proof of that kind.
+</Note>
+
+## Fields
+
+Members choose what their public profile shows. A field that is `null` or missing means the profile doesn't show it, not that the answer is no.
+
+| Field | What it holds |
+|---|---|
+| `schema` | The version of this format, `wxrk.talent.public/v2`. |
+| `handle` | The last part of the profile's address. |
+| `name`, `first_name` | The member's name. |
+| `headline`, `about` | Their own words. |
+| `photo_url` | Their profile photo. |
+| `location` | `city`, `region` and `country_iso`. |
+| `skills`, `interests` | Lists of text. |
+| `role_line` | The title and employer shown at the top of the profile. |
+| `roles` | Work history. `verified_by` is `work_email` or `vouches` when something backs the role up. |
+| `education` | Degree, field of study, school and dates. |
+| `projects` | Title, description and link. |
+| `links` | Links the member shows. `verified` is `true` when they proved the account is theirs. |
+| `discord_username` | A verified Discord name the member chose to show. |
+| `open_to_work` | Their availability, when they made it public. |
+| `member_since` | The month they joined WxRK. |
+| `tier`, `human_verified`, `proofs`, `proofs_count` | See [Check who you are reading about](#check-who-you-are-reading-about). |
+| `github_activity` | Contributions per day, as read on `read_on`. |
+| `boards` | The member's places on the public Discovery Boards. An empty list means none. A missing field means they couldn't be read. |
+| `vouches_given` | Vouches this member gave to colleagues. |
+
+Role and education dates are `YYYY-MM`, or `YYYY` when only the year is known. A `to` of `null` means no end date is stored; check `current` as well.
+
+An address that starts with `/`, such as a photo or a board, is on `https://wxrk.ai`.
+
+For exact types, use [openapi.json](https://wxrk.ai/openapi.json).
+
+## What you won't find
+
+The JSON never holds more than the page shows to someone who isn't signed in. To contact a member, use the links they chose to show.

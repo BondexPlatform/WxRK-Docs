@@ -1,37 +1,30 @@
-> **First-time setup**: Customize this file for your project. Prompt the user to customize this file for their project.
-> If you can run shell commands, run `mint instructions` before any Mintlify task. It prints current guidance for this CLI version. Check it before:
-> - building automations, CI, or scripts for these docs (Mintlify has built-in automations, Autopilot, and CI checks)
-> - changing who can read the docs, publishing, custom domains, or AI and agent features (MCP, llms.txt, skill.md, assistant)
->
-> If `mint` is not installed or says "Unknown command", run `npx mint@latest instructions`.
-> For broader Mintlify product knowledge, install the Mintlify skill: `npx skills add https://mintlify.com/docs`
+# Instructions for agents
 
-# Documentation project instructions
+This is the source of docs.wxrk.ai, a Mintlify site. Pages are MDX with YAML frontmatter, and settings are in `docs.json`. Run `mint instructions` for current Mintlify guidance.
 
-## About this project
+## This repository is public
 
-- This is a documentation site built on [Mintlify](https://mintlify.com)
-- Pages are MDX files with YAML frontmatter
-- Configuration lives in `docs.json`
-- Use the Mintlify MCP server, `https://mcp.mintlify.com`, to edit content and settings via MCP
-- Use the Mintlify docs MCP server, `https://www.mintlify.com/docs/mcp`, to query information about using Mintlify via MCP
+- Never add keys, internal addresses, internal plans or real people's data. Use invented members in examples.
+- Describe only what works on wxrk.ai today. Don't announce or hint at anything that isn't live.
+- A merge to `main` publishes. Work on a branch and open a pull request.
 
-## Terminology
+## Facts
 
-{/* Add product-specific terms and preferred usage */}
-{/* Example: Use "workspace" not "project", "member" not "user" */}
+- Check every limit, field and error against `https://wxrk.ai/openapi.json` or a real request before writing it.
+- When a limit changes, search the whole repository for the old number.
 
-## Style preferences
+## Words
 
-{/* Add any project-specific style rules below */}
+- The product is **WxRK**. People on it are **members**.
+- **Credible** has a capital C. It is a level a member reaches, not a judgement of their work.
+- Say what a proof shows, never more. "Verified an email address at a company", not "works at the company".
 
-- Use active voice and second person ("you")
-- Keep sentences concise — one idea per sentence
-- Use sentence case for headings
-- Bold for UI elements: Click **Settings**
-- Code formatting for file names, commands, paths, and code references
+## Style
 
-## Content boundaries
+- Write to "you", in short sentences and plain English.
+- Use sentence case for headings.
+- Use code formatting for fields, headers, codes and addresses.
 
-{/* Define what should and shouldn't be documented */}
-{/* Example: Don't document internal admin features */}
+## Before you open a pull request
+
+Run `mint validate` and `mint broken-links`.

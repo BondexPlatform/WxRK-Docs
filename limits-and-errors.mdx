@@ -1,0 +1,67 @@
+---
+title: "Limits and errors"
+description: "How many profiles you can read, how to stay within the limit, and what each error means."
+---
+
+## Limits
+
+Both limits apply to each IP address when you read profiles as JSON.
+
+| Limit | Amount | Resets |
+|---|---|---|
+| Requests | 60 a minute | At the start of the next minute |
+| Different profiles | 100 a day | At 00:00 UTC |
+
+Reading the same profile again on the same day doesn't use up another of the 100, but it does count towards the 60. A request that returns an error counts only towards the 60.
+
+IPv6 addresses in the same `/64` network share one limit.
+
+### Watch what you have left
+
+A successful read can carry these headers. They describe whichever of the two limits has fewer reads left.
+
+| Header | What it holds |
+|---|---|
+| `RateLimit-Limit` | The size of the limit. |
+| `RateLimit-Remaining` | How many reads are left. |
+| `RateLimit-Reset` | Seconds until it resets. |
+
+### When you go over
+
+You get a `429` with a `Retry-After` header in seconds. Wait that long before trying again. The body tells you which limit you reached.
+
+```json
+{
+  "error": "read_limit",
+  "message": "You have read as much as this limit allows for now. Wait until it resets, or sign up as a WxRK member to read more. Keys for agents come later.",
+  "docs": "https://wxrk.ai/llms.txt",
+  "retryable": true,
+  "ref": "err_0000000000000000",
+  "scope": "ip",
+  "limit": 60,
+  "used": 60,
+  "reset_at": "2026-01-01T00:01:00.000Z",
+  "register": "https://wxrk.ai/talent/onboarding/auth"
+}
+```
+
+## Errors
+
+| Status | `error` | What it means | Try again? |
+|---|---|---|---|
+| `404` | `profile_not_found` | There is no public profile at this address. | No |
+| `410` | `profile_removed` | The profile was removed and is no longer public. | No |
+| `429` | `read_limit` | You reached a limit. | Yes, after `Retry-After` |
+| `503` | `profile_unavailable` | The profile can't be read right now. | Yes, after `Retry-After` |
+
+A `308` isn't an error. The member changed their handle, and `Location` holds the new address.
+
+Every error has the same five fields:
+
+| Field | What it holds |
+|---|---|
+| `error` | A fixed code. Use this in your code, not `message`. |
+| `message` | The reason, in plain English. The wording can change. |
+| `docs` | Where to read more. |
+| `retryable` | `true` when waiting and trying again can work. |
+| `ref` | A reference for this one error. Include it when you write to [help@wxrk.ai](mailto:help@wxrk.ai). |
