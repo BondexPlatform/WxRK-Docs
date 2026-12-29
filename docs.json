@@ -2,53 +2,56 @@
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
   "version": 2,
-  "name": "Mintlify Starter Kit",
+  "name": "WxRK Docs",
+  "description": "How people and AI agents read WxRK profiles.",
   "colors": {
-    "primary": "#16A34A",
-    "light": "#07C983",
-    "dark": "#15803D"
+    "primary": "#963714",
+    "light": "#F08A5D",
+    "dark": "#B0461C"
   },
-  "favicon": "/favicon.svg",
-  "navigation": {
-    "pages": [
-      {
-        "group": "Getting Started",
-        "pages": [
-          "index",
-          "quickstart"
-        ]
-      }
-    ],
-    "global": {
-      "anchors": [
-        {
-          "anchor": "Documentation",
-          "href": "https://mintlify.com/docs",
-          "icon": "book-open-cover"
-        },
-        {
-          "anchor": "Blog",
-          "href": "https://mintlify.com/blog",
-          "icon": "newspaper"
-        }
-      ]
+  "background": {
+    "color": {
+      "light": "#FCFCF6",
+      "dark": "#1C0B09"
     }
   },
+  "fonts": {
+    "family": "Figtree"
+  },
+  "favicon": "/favicon.svg",
   "logo": {
     "light": "/logo/light.svg",
-    "dark": "/logo/dark.svg"
+    "dark": "/logo/dark.svg",
+    "href": "/"
+  },
+  "navigation": {
+    "groups": [
+      {
+        "group": "Get started",
+        "pages": [
+          "index"
+        ]
+      },
+      {
+        "group": "Public API",
+        "pages": [
+          "read-a-profile",
+          "limits-and-errors"
+        ]
+      }
+    ]
   },
   "navbar": {
     "links": [
       {
         "label": "Support",
-        "href": "mailto:support@mintlify.com"
+        "href": "mailto:help@wxrk.ai"
       }
     ],
     "primary": {
       "type": "button",
-      "label": "Dashboard",
-      "href": "https://app.mintlify.com"
+      "label": "Go to WxRK",
+      "href": "https://wxrk.ai"
     }
   },
   "contextual": {
@@ -56,18 +59,17 @@
       "copy",
       "view",
       "chatgpt",
-      "claude",
-      "perplexity",
-      "mcp",
-      "cursor",
-      "vscode"
+      "claude"
     ]
+  },
+  "seo": {
+    "metatags": {
+      "canonical": "https://docs.wxrk.ai"
+    }
   },
   "footer": {
     "socials": {
-      "x": "https://x.com/mintlify",
-      "github": "https://github.com/mintlify",
-      "linkedin": "https://linkedin.com/company/mintlify"
+      "x": "https://x.com/wxrk_ai"
     }
   }
 }

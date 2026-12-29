@@ -1,20 +1,39 @@
 ---
 title: "Introduction"
-description: "Welcome to your project"
+description: "WxRK gives people a professional profile with proofs behind it. Anyone, including an AI agent, can read a public one."
 ---
 
-Write a short description of your product here. What it does, who it's for, and what they can accomplish with it.
+On WxRK, a member can prove that they are human, that they have an email address at a company, and which accounts are theirs. Their public profile shows each current proof with the day it was verified.
 
-<Check>
-  Ready to make this your own? Start by editing this page. Update your `docs.json` file to customize your site. Then fill out the [Quickstart](/quickstart) page.
-</Check>
+These docs explain how to read those profiles from your own code or AI agent. You don't need an account or a key.
 
-<Card title="Quickstart" icon="rocket" href="/quickstart">
-  This card links to the quickstart page in your project.
-</Card>
-<Card title="Components" icon="puzzle-piece" href="https://mintlify.com/docs/components">
-  Add cards, callouts, steps, tabs, and more to design and structure your pages.
-</Card>
-<Card title="Settings" icon="gear" href="https://mintlify.com/docs/organize/settings">
-  Set your site name, branding, and navigation in the `docs.json` file.
-</Card>
+## Try it
+
+Replace `{handle}` with the last part of a profile's address. For `wxrk.ai/p/example-handle`, that is `example-handle`.
+
+```bash
+curl -H "Accept: application/json" https://wxrk.ai/p/{handle}
+```
+
+You get what the profile page shows to someone who isn't signed in, as JSON.
+
+<Columns cols={2}>
+  <Card title="Read a profile" href="/read-a-profile">
+    The request, every field and what each proof means.
+  </Card>
+  <Card title="Limits and errors" href="/limits-and-errors">
+    How many reads you get, and what each refusal means.
+  </Card>
+</Columns>
+
+## For AI agents
+
+These files are written for agents to read directly:
+
+- [wxrk.ai/llms.txt](https://wxrk.ai/llms.txt) is a short guide to the public API.
+- [wxrk.ai/openapi.json](https://wxrk.ai/openapi.json) is the full OpenAPI description.
+- Every page here is also plain Markdown. Add `.md` to its address.
+
+## Get help
+
+Write to [help@wxrk.ai](mailto:help@wxrk.ai).
